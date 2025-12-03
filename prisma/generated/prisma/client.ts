@@ -61,5 +61,10 @@ export type Account = Prisma.AccountModel
  * 
  */
 export type Verification = Prisma.VerificationModel
+/**
+ * Model Categorias
+ * 
+ */
+export type Categorias = Prisma.CategoriasModel
 
 

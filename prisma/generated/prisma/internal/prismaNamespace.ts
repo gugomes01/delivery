@@ -397,7 +397,8 @@ export const ModelName = {
   User: 'User',
   Session: 'Session',
   Account: 'Account',
-  Verification: 'Verification'
+  Verification: 'Verification',
+  Categorias: 'Categorias'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -413,7 +414,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification"
+    modelProps: "user" | "session" | "account" | "verification" | "categorias"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -681,6 +682,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Categorias: {
+      payload: Prisma.$CategoriasPayload<ExtArgs>
+      fields: Prisma.CategoriasFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CategoriasFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriasPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CategoriasFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriasPayload>
+        }
+        findFirst: {
+          args: Prisma.CategoriasFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriasPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CategoriasFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriasPayload>
+        }
+        findMany: {
+          args: Prisma.CategoriasFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriasPayload>[]
+        }
+        create: {
+          args: Prisma.CategoriasCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriasPayload>
+        }
+        createMany: {
+          args: Prisma.CategoriasCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.CategoriasDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriasPayload>
+        }
+        update: {
+          args: Prisma.CategoriasUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriasPayload>
+        }
+        deleteMany: {
+          args: Prisma.CategoriasDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CategoriasUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.CategoriasUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriasPayload>
+        }
+        aggregate: {
+          args: Prisma.CategoriasAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCategorias>
+        }
+        groupBy: {
+          args: Prisma.CategoriasGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CategoriasGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CategoriasCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CategoriasCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -778,6 +845,14 @@ export const VerificationScalarFieldEnum = {
 export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
 
 
+export const CategoriasScalarFieldEnum = {
+  id: 'id',
+  nome: 'nome'
+} as const
+
+export type CategoriasScalarFieldEnum = (typeof CategoriasScalarFieldEnum)[keyof typeof CategoriasScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -837,6 +912,14 @@ export const VerificationOrderByRelevanceFieldEnum = {
 } as const
 
 export type VerificationOrderByRelevanceFieldEnum = (typeof VerificationOrderByRelevanceFieldEnum)[keyof typeof VerificationOrderByRelevanceFieldEnum]
+
+
+export const CategoriasOrderByRelevanceFieldEnum = {
+  id: 'id',
+  nome: 'nome'
+} as const
+
+export type CategoriasOrderByRelevanceFieldEnum = (typeof CategoriasOrderByRelevanceFieldEnum)[keyof typeof CategoriasOrderByRelevanceFieldEnum]
 
 
 
@@ -959,6 +1042,7 @@ export type GlobalOmitConfig = {
   session?: Prisma.SessionOmit
   account?: Prisma.AccountOmit
   verification?: Prisma.VerificationOmit
+  categorias?: Prisma.CategoriasOmit
 }
 
 /* Types for Logging */
